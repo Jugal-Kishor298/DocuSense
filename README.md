@@ -137,6 +137,22 @@ Open `http://localhost:8501` for the UI and `http://localhost:8000/docs` for Swa
 
 ---
 
+## 🔬 Chunking Ablation (ChunkLab)
+
+To validate DocuSense v2's structural chunker (`app/services/chunking/text_chunker.py` with greedy tiny-fragment packing) against standard baselines (`fixed`, `sentence`, `recursive`, `semantic`), we ran a retrieval-only ablation in **ChunkLab** (`../ChunkLab`) using DocuSense v2's `@cf/baai/bge-small-en-v1.5` (384D) embeddings and in-memory Qdrant (`Distance.COSINE`, no FlashRank reranker) across three real failure modes at `chunk_size = 512` tokens (`PASS` if `Hit@5 >= 0.80` and `Evidence Integrity >= 0.80`):
+
+| Strategy | F1 (Vector Dilution) | F2 (Table Fragmentation) | F3 (Boundary Severance) |
+| :--- | :---: | :---: | :---: |
+| `fixed` | FAIL (0.60) | FAIL (0.60) | **PASS** (0.80) |
+| `sentence` | FAIL (0.20) | FAIL (0.60) | **PASS** (0.80) |
+| `recursive` | FAIL (0.60) | FAIL (0.40) | **PASS** (0.80) |
+| `semantic` | **PASS** (1.00) | FAIL (0.20) | FAIL (0.60) |
+| `docusense_structural` | **PASS** (1.00) | FAIL (0.20) | **PASS** (1.00) |
+
+See [ChunkLab Report](../ChunkLab/reports/REPORT.md) and [Results Matrix](../ChunkLab/results/matrix.md) for the full 256/512/1024-token grid, `k=7` results, and limitations (notably, F2 confirms that once borderless tables are flattened by raw PDF extraction, chunking alone cannot repair table structure).
+
+---
+
 ## 📄 License
 
 Developed as an AI engineering project for DocuSense. Licensed under the MIT License.
