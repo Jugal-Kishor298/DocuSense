@@ -149,7 +149,7 @@ To validate DocuSense v2's structural chunker (`app/services/chunking/text_chunk
 | `semantic` | **PASS** (1.00) | FAIL (0.20) | FAIL (0.60) |
 | `docusense_structural` | **PASS** (1.00) | FAIL (0.20) | **PASS** (1.00) |
 
-See [ChunkLab Report](../ChunkLab/reports/REPORT.md) and [Results Matrix](../ChunkLab/results/matrix.md) for the full 256/512/1024-token grid, `k=7` results, and limitations (notably, F2 confirms that once borderless tables are flattened by raw PDF extraction, chunking alone cannot repair table structure).
+See [ChunkLab Report](https://github.com/Jugal-Kishor298/ChunkLab/blob/main/reports/REPORT.md) and [Results Matrix](https://github.com/Jugal-Kishor298/ChunkLab/blob/main/results/matrix.md) for the full 256/512/1024-token grid, `k=7` results, and limitations (notably, F2 confirms that once borderless tables are flattened by raw PDF extraction, chunking alone cannot repair table structure).
 
 ---
 
